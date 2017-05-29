@@ -9,6 +9,8 @@ you should specify a port to accept incoming connections, as well as outgoing
 connections. If you setup a client for the protocol (anonymization client) you should specify
 a port to accept SOCKS connections and outgoing connections.
 
+The used configuration format is https://github.com/lytics/confl
+
 ```
 # Here is, how you specify one (or more) ports where the server will
 # accept SOCKS connections.
@@ -25,7 +27,7 @@ connections [
 	{
 		# The "net tcp" part can be omitted, as tcp is default.
 		net tcp
-		address localhost:8003
+		address ':62399'
 		user pirco
 		pass secret123
 		
@@ -41,7 +43,7 @@ connections [
 	{
 		# The "net tcp" part can be omitted, as tcp is default.
 		net tcp
-		address localhost:8003
+		address some.remote.host.net:12345
 		user eigenname
 		# You can specify a private key, instead of a password.
 		# Keep in mind, that you must not indent the key.
@@ -63,7 +65,7 @@ u9WzkW8CgYAtDs7Yv06P3t1DNPU9U3vf8eKBXznBKllummdoq350vIwgoqWL4AU5
 	{
 		# The "net tcp" part can be omitted, as tcp is default.
 		net tcp
-		address localhost:8003
+		address other.remote.host.net:63999
 		user vectorMaster
 		# You can also specify multiple keys.
 		privatekeys [
@@ -106,7 +108,7 @@ listeners [
 	{
 		# The "net tcp" part can be omitted, as tcp is default.
 		net tcp
-		address localhost:8002
+		address yetanother.remotehost.net:54321
 		auth {
 			pirco { pass secret123 }
 			otherUser {
